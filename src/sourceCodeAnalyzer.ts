@@ -96,6 +96,11 @@ export class SourceCodeAnalyzer implements Analyzer {
       pattern = this.typeChangers.map(
         changer => `(${spacePattern}${changer.startPattern}${spacePattern})`
       ).join('|');
+    } else if (this.nextInfo.changer.type === 'stringLiteral') {
+      // A quote preceded by an even number of backslashes closes the string;
+      // an odd number means it is escaped and belongs to the string content.
+      const unescapedEnd = String.raw`(?<!\\)(?:\\\\)*`;
+      pattern = spacePattern + unescapedEnd + this.nextInfo.changer.endPattern + spacePattern;
     } else {
       pattern = spacePattern + this.nextInfo.changer.endPattern + spacePattern;
     }

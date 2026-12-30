@@ -75,6 +75,14 @@ test('JavaScript_Nodejsのutil', () => {
 
 
 // ======================================================================
+test('https://github.com/ytgw/CodeCommentTranslator/issues/2', () => {
+  lang = (new ProgramLangsContainer).name2lang('JavaScript or TypeScript');
+  const sampleInput  = "a = '\\'// this is string.';   // this is comment.";
+  const expectOutput = 'this is comment.';
+  expect(preprocessSourceCode(sampleInput, lang).trimEnd()).toEqual(expectOutput.trimEnd());
+});
+
+// ======================================================================
 test('https://github.com/ytgw/CodeCommentTranslator/issues/1', () => {
   lang = (new ProgramLangsContainer).name2lang('C or C++');
   const sampleInput  = '//{ 29, ""}, /* Sami*/';
